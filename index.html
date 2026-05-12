@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>31–34번 통합 해설지 — PLA 담화론 전략</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fefcf8; --paper2:#f5f0e8; --paper3:#ede6d6;
+  --ink:#18140f; --ink2:#3a3028; --ink3:#7a6f60; --rule:#d0c2aa;
+
+  --c1:#1a4a8c; --c1b:#eef3fb; --c1d:rgba(26,74,140,.18);   /* blue  — 31 */
+  --c2:#7a3800; --c2b:#fdf5ed; --c2d:rgba(122,56,0,.18);    /* amber — 32 */
+  --c3:#0b6b52; --c3b:#edfaf5; --c3d:rgba(11,107,82,.18);   /* teal  — 33 */
+  --c4:#5530a0; --c4b:#f4f0ff; --c4d:rgba(85,48,160,.18);   /* violet— 34 */
+
+  --red:#b5232f; --rbg:#fdf2f2; --rbd:rgba(181,35,47,.16);
+  --grn:#2a6030; --gbg:#f0f9f2; --gbd:rgba(42,96,48,.18);
+  --gld:#7a5500; --yb:#fdf8ee; --yd:rgba(122,85,0,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{background:#b8a888;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;}
+.book{max-width:210mm;margin:0 auto;background:var(--paper);}
+
+/* ─── COVER ─────────────────────────────── */
+.cover{
+  background:var(--ink);padding:48px 52px 44px;position:relative;overflow:hidden;
+}
+.cover::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.025) 40px),
+             repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(255,255,255,.025) 60px);
+}
+.cover-nums{
+  position:absolute;right:40px;top:16px;
+  font-family:'Playfair Display',serif;font-size:120px;font-weight:800;
+  color:rgba(255,255,255,.04);line-height:1;letter-spacing:-4px;pointer-events:none;
+}
+.cover-kicker{
+  font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:4px;
+  color:#c8a96a;margin-bottom:20px;display:flex;align-items:center;gap:10px;
+  position:relative;z-index:1;
+}
+.cover-kicker::before{content:'';display:block;width:28px;height:1px;background:#c8a96a;}
+.cover h1{
+  font-family:'Nanum Myeongjo',serif;font-size:clamp(24px,4.5vw,36px);font-weight:800;
+  color:#fff;line-height:1.25;margin-bottom:10px;position:relative;z-index:1;
+}
+.cover h1 em{color:#c8a96a;font-style:normal;}
+.cover-sub{font-size:12px;color:rgba(255,255,255,.35);position:relative;z-index:1;}
+.cover-pills{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.08);position:relative;z-index:1;
+}
+.cpill{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1.5px;
+  padding:5px 14px;border-radius:20px;border:1px solid;
+}
+
+/* ─── PAGE ───────────────────────────────── */
+.page{padding:44px 52px 52px;border-top:1px solid var(--rule);}
+
+/* ─── QUESTION HEADER ────────────────────── */
+.qhead{
+  display:flex;align-items:stretch;border-radius:4px;overflow:hidden;
+  border:1px solid var(--rule);margin-bottom:26px;
+}
+.qnum{
+  font-family:'Playfair Display',serif;font-size:52px;font-weight:700;
+  color:#fff;width:76px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.qinfo{padding:14px 20px;background:var(--paper2);flex:1;}
+.qtag{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:3px;color:var(--ink3);margin-bottom:4px;}
+.qtitle{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.qdesc{font-size:12px;color:var(--ink3);}
+
+/* ─── SECTION HEAD ───────────────────────── */
+.sh{display:flex;align-items:center;gap:9px;margin:22px 0 10px;}
+.sh-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.sh-t{font-family:'Nanum Myeongjo',serif;font-size:15px;font-weight:700;color:var(--ink);}
+
+/* ─── PASSAGE ────────────────────────────── */
+.pbox{border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-bottom:18px;}
+.phd{
+  padding:9px 18px;display:flex;align-items:center;justify-content:space-between;
+}
+.phd-l{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.5);}
+.phd-r{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;color:#c8a96a;}
+.pbody{padding:18px 20px;background:var(--paper);}
+.pt{font-size:13.5px;line-height:2.05;color:var(--ink2);}
+.leg{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;}
+.ltag{font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 11px;border-radius:20px;border:1px solid;}
+
+/* ─── HIGHLIGHTS ─────────────────────────── */
+.hr{background:rgba(181,35,47,.11);border-bottom:2px solid var(--red);padding:0 2px;border-radius:2px;}
+.hb{background:rgba(26,74,140,.1);border-bottom:2px solid var(--c1);padding:0 2px;border-radius:2px;}
+.ht{background:rgba(11,107,82,.1);border-bottom:2px solid var(--c3);padding:0 2px;border-radius:2px;}
+.hy{background:rgba(122,85,0,.1);border-bottom:2px solid var(--gld);padding:0 2px;border-radius:2px;}
+.hv{background:rgba(85,48,160,.1);border-bottom:2px solid var(--c4);padding:0 2px;border-radius:2px;}
+.hg{background:rgba(42,96,48,.1);border-bottom:2px solid var(--grn);padding:0 2px;border-radius:2px;}
+.ha{background:rgba(122,56,0,.1);border-bottom:2px solid var(--c2);padding:0 2px;border-radius:2px;}
+
+/* ─── CALLOUT ────────────────────────────── */
+.co{padding:12px 16px;border-radius:3px;font-size:12.5px;line-height:1.75;margin-bottom:16px;}
+.co b{font-weight:700;}
+.ci{background:var(--c1b);border-left:3px solid var(--c1);color:var(--ink2);}
+.ca{background:var(--c2b);border-left:3px solid var(--c2);color:var(--ink2);}
+.ct{background:var(--c3b);border-left:3px solid var(--c3);color:var(--ink2);}
+.cv{background:var(--c4b);border-left:3px solid var(--c4);color:var(--ink2);}
+.cok{background:var(--gbg);border-left:3px solid var(--grn);color:var(--ink2);}
+.cw{background:var(--yb);border-left:3px solid var(--gld);color:var(--ink2);}
+.ce{background:var(--rbg);border-left:3px solid var(--red);color:var(--ink2);}
+
+/* ─── ANS TABLE ──────────────────────────── */
+.at{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:16px;}
+.at th{padding:9px 13px;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:2px;font-weight:400;}
+.at td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.65;}
+.at tr:last-child td{border-bottom:none;}
+.at tr.ok td{background:var(--gbg);}
+.at tr.no td{background:var(--rbg);}
+.ano{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;}
+.bdg{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.5px;padding:2px 9px;border-radius:20px;margin-bottom:3px;}
+.bok{background:var(--gbg);color:var(--grn);border:1px solid var(--gbd);}
+.bno{background:var(--rbg);color:var(--red);border:1px solid var(--rbd);}
+.btr{background:var(--yb);color:var(--gld);border:1px solid var(--yd);}
+
+/* ─── FORMULA ────────────────────────────── */
+.fml{background:var(--ink);color:#fff;border-radius:4px;padding:18px 22px;margin-bottom:18px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.5px;line-height:2;text-align:center;}
+.fml span{color:#c8a96a;font-size:15px;font-weight:600;}
+
+/* ─── STEPS ──────────────────────────────── */
+.steps{border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-bottom:16px;}
+.srow{display:grid;grid-template-columns:36px 1fr;border-bottom:1px solid var(--rule);}
+.srow:last-child{border-bottom:none;}
+.sn{background:var(--paper2);border-right:1px solid var(--rule);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--ink3);padding:12px 0;}
+.sb{padding:11px 15px;font-size:12.5px;line-height:1.7;color:var(--ink2);}
+.sb b{font-weight:700;color:var(--ink);}
+
+/* ─── GRAMMAR TABLE ──────────────────────── */
+.gt{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:16px;}
+.gt th{background:var(--paper2);font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:2px;color:var(--ink3);padding:8px 13px;text-align:left;border:1px solid var(--rule);font-weight:400;}
+.gt td{padding:9px 13px;border:1px solid var(--rule);vertical-align:top;line-height:1.65;}
+.gt td:first-child{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:var(--ink3);white-space:nowrap;}
+code{background:var(--paper2);padding:1px 6px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;}
+
+/* ─── DIVIDER ────────────────────────────── */
+.dv{height:1px;background:var(--rule);margin:20px 0;}
+
+/* ─── PAGE FOOTER ────────────────────────── */
+.pf{display:flex;align-items:center;justify-content:space-between;margin-top:36px;padding-top:13px;border-top:1px solid var(--rule);font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--ink3);}
+
+/* ─── TRANSLATION BLOCK ──────────────────── */
+.trbl{background:var(--paper2);border:1px solid var(--rule);border-radius:4px;padding:14px 18px;margin-bottom:12px;}
+.trbl-en{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink2);line-height:1.9;margin-bottom:8px;}
+.trbl-ko{font-size:12.5px;color:var(--ink3);line-height:1.8;}
+.trbl-ko b{color:var(--ink);font-weight:700;}
+.trbl-role{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:2px;padding:2px 8px;border-radius:20px;border:1px solid;display:inline-block;margin-bottom:7px;}
+
+/* grid */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+@media(max-width:480px){.g2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="book">
+
+<!-- ══ COVER ═══════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-nums">31–34</div>
+  <div class="cover-kicker">PLA 수능 영어 담화론 전략</div>
+  <h1>31–34번<br><em>빈칸 추론</em> 통합 해설지</h1>
+  <div class="cover-sub">담화 표지 마킹 · 선지 정오 분석 · 전문 해석 · 주요 구문</div>
+  <div class="cover-pills">
+    <span class="cpill" style="background:rgba(26,74,140,.25);color:#8ab0f0;border-color:rgba(26,74,140,.35)">31 NPS &amp; Ownership</span>
+    <span class="cpill" style="background:rgba(122,56,0,.25);color:#e0a070;border-color:rgba(122,56,0,.35)">32 Capitalism &amp; Desire</span>
+    <span class="cpill" style="background:rgba(11,107,82,.25);color:#70d0aa;border-color:rgba(11,107,82,.35)">33 Enlightenment &amp; Nature</span>
+    <span class="cpill" style="background:rgba(85,48,160,.25);color:#b898f8;border-color:rgba(85,48,160,.35)">34 Moral Structure</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     31번
+═══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="qhead">
+    <div class="qnum" style="background:var(--c1)">31</div>
+    <div class="qinfo">
+      <div class="qtag">BLANK INFERENCE · PART 02 Shell Noun + PART 04 구조</div>
+      <div class="qtitle">NPS와 국립공원의 소유 구조 — 빈칸: 메시지의 성격</div>
+      <div class="qdesc">정답 ② controlled | 담화 핵심: this(Shell Noun) + 역접 구조 + 귀납적 결론</div>
+    </div>
+  </div>
+
+  <!-- 마킹 지문 -->
+  <div class="pbox">
+    <div class="phd" style="background:var(--c1)"><span class="phd-l">31번 지문 — 담화 표지 마킹</span><span class="phd-r">정답 ②</span></div>
+    <div class="pbody">
+      <p class="pt">
+        The National Park System (NPS) is often imagined as <span class="hb">a group or collective effort, democratically joined through collective public ownership.</span>
+        <span class="hy">In reality, however,</span> <span class="hr">citizens do not own these lands</span>; the public has the right to access and to comment on parks' management, but <span class="hr">we are not direct owners in a legal sense</span> — we tend to confuse a sense of shared national heritage with actual ownership and control.
+        And while the NPS is the government agency with direct ownership responsibility, <span class="hr">it is the U.S. Congress that creates parks via legislation.</span>
+        The driving force for the earliest parks came not from ordinary citizens or a wave of public opinion but rather from <span class="hr">cultural and economic elites who exercised political power</span> to push Congress to create these spaces.
+        <span class="hr">They did so both to represent specific ideals of national superiority and natural purity, and to spread those values to the visiting public.</span>
+        In this way, parks became self-reinforcing expressions of a very <span class="hg">________</span> message about the landscape itself.
+      </p>
+      <div class="leg">
+        <span class="ltag" style="background:var(--c1b);color:var(--c1);border-color:var(--c1d)">■ 통념 (역접 전)</span>
+        <span class="ltag" style="background:var(--yb);color:var(--gld);border-color:var(--yd)">■ however → 역접</span>
+        <span class="ltag" style="background:var(--rbg);color:var(--red);border-color:var(--rbd)">■ 실제: 엘리트 통제</span>
+        <span class="ltag" style="background:var(--gbg);color:var(--grn);border-color:var(--gbd)">■ 빈칸 = 결론 귀납</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 담화론 분석 -->
+  <div class="sh"><div class="sh-dot" style="background:var(--c1)"></div><div class="sh-t">담화론 분석 — PART 03·04</div></div>
+  <div class="fml" style="background:var(--c1);">
+    <span>In reality, however</span> (역접 연결사, PART 03)<br>
+    → however 이후 = 필자의 실제 주장<br>
+    <span>"엘리트가 정치권력으로 국립공원을 통제"</span><br>
+    → 빈칸 = 그 통제의 성격을 요약하는 단어
+  </div>
+  <div class="co ci"><b>Shell Noun 분석 (PART 02):</b> "In this way, parks became self-reinforcing expressions of a very ___ message" — <b>In this way</b>는 앞 내용 전체를 귀납적으로 총괄하는 Frame Marker. 빈칸은 "엘리트가 가치를 주입하고 전파했다"는 전체 흐름을 한 단어로 포착해야 한다. → <b>controlled(통제된)</b></div>
+
+  <!-- 선지 분석 -->
+  <div class="sh"><div class="sh-dot" style="background:var(--grn)"></div><div class="sh-t">선지 정오 분석</div></div>
+  <table class="at">
+    <thead><tr style="background:var(--ink)"><th style="color:#fff">선지</th><th style="color:#fff">판정</th><th style="color:#fff">내용</th><th style="color:#fff">근거</th></tr></thead>
+    <tbody>
+      <tr class="no"><td class="ano">①</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">반대방향</span></td><td>popularized</td><td>대중화된 → 지문은 일반 시민이 아닌 엘리트 주도임을 강조. 반대 방향.</td></tr>
+      <tr class="ok"><td class="ano">②</td><td><span class="bdg bok">✓ 정답</span></td><td>controlled</td><td>엘리트가 의회를 움직여 공원을 만들고 특정 가치를 전파 = 통제된 메시지. 지문 전체 흐름과 일치.</td></tr>
+      <tr class="no"><td class="ano">③</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">반대방향</span></td><td>collaborative</td><td>협력적 → 첫 문장 통념(공동소유)의 단어. however 이전 반박 대상.</td></tr>
+      <tr class="no"><td class="ano">④</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">범위오류</span></td><td>balanced</td><td>균형 잡힌 → 지문에 근거 없음. 엘리트 단독 주도 = 불균형.</td></tr>
+      <tr class="no"><td class="ano">⑤</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">범위오류</span></td><td>original</td><td>독창적인 → 메시지의 창의성이 아닌 통제·주입이 핵심.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 전문 해석 -->
+  <div class="sh"><div class="sh-dot" style="background:var(--c2)"></div><div class="sh-t">전문 해석</div></div>
+  <div class="trbl">
+    <span class="trbl-role" style="background:var(--c1b);color:var(--c1);border-color:var(--c1d)">통념 제시</span>
+    <div class="trbl-en">The NPS is often imagined as a group or collective effort, democratically joined through collective public ownership.</div>
+    <div class="trbl-ko"><b>해석:</b> NPS는 흔히 집단적 공공 소유를 통해 민주적으로 결합된 단체 또는 공동의 노력으로 상상된다.</div>
+  </div>
+  <div class="trbl">
+    <span class="trbl-role" style="background:var(--yb);color:var(--gld);border-color:var(--yd)">역접 → 실제</span>
+    <div class="trbl-en">In reality, however, citizens do not own these lands; the public has the right to access and to comment on parks' management, but we are not direct owners in a legal sense.</div>
+    <div class="trbl-ko"><b>해석:</b> 그러나 현실에서는 시민들이 이 토지를 소유하지 않는다. 대중은 공원 접근권과 관리에 의견을 낼 권리가 있지만, 법적 의미에서 직접적 소유자는 아니다.</div>
+  </div>
+  <div class="trbl">
+    <span class="trbl-role" style="background:var(--rbg);color:var(--red);border-color:var(--rbd)">핵심 근거</span>
+    <div class="trbl-en">The driving force for the earliest parks came not from ordinary citizens … but rather from cultural and economic elites who exercised political power to push Congress to create these spaces. They did so both to represent specific ideals of national superiority and natural purity, and to spread those values to the visiting public.</div>
+    <div class="trbl-ko"><b>해석:</b> 초기 공원들의 추진력은 일반 시민이 아니라 의회를 압박하는 정치력을 행사한 문화·경제적 엘리트들에게서 나왔다. 그들은 국가 우월성과 자연 순수성이라는 특정 이념을 표상하고, 그 가치를 방문 대중에게 전파하기 위해 그렇게 했다.</div>
+  </div>
+  <div class="trbl">
+    <span class="trbl-role" style="background:var(--gbg);color:var(--grn);border-color:var(--gbd)">귀납적 결론</span>
+    <div class="trbl-en">In this way, parks became self-reinforcing expressions of a very <u>controlled</u> message about the landscape itself.</div>
+    <div class="trbl-ko"><b>해석:</b> 이런 방식으로 공원은 경관 자체에 대한 매우 <b>통제된</b> 메시지의 자기강화적 표현이 되었다.</div>
+  </div>
+
+  <!-- 주요 구문 -->
+  <div class="sh"><div class="sh-dot" style="background:var(--ink3)"></div><div class="sh-t">주요 구문 해설</div></div>
+  <table class="gt">
+    <thead><tr><th>구문</th><th>원문</th><th>해설</th></tr></thead>
+    <tbody>
+      <tr><td>강조 구문<br>It is ~ that</td><td>it is the U.S. Congress <b>that</b> creates parks</td><td><code>It is + 강조 대상 + that ~</code> 강조 구문. "공원을 만드는 것은 바로 의회다"로 번역. that절의 동사 creates = Congress에 수일치.</td></tr>
+      <tr><td>not A but B<br>상관접속사</td><td>came not from ordinary citizens … but rather from cultural … elites</td><td><code>not A but (rather) B</code> = "A가 아니라 B". rather를 삽입해 대조 강조. A와 B의 문법적 형태 동일 (전치사구).</td></tr>
+      <tr><td>both A and B</td><td>both to represent … and to spread …</td><td><code>both A and B</code> = "A와 B 둘 다". A·B 모두 to부정사(목적)으로 병렬.</td></tr>
+      <tr><td>self-reinforcing<br>복합형용사</td><td>self-reinforcing expressions</td><td>self- 접두사 = 스스로. "자기강화적인" → 외부 개입 없이 내부에서 반복·강화되는 구조.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pf"><span>PLA · 수능 영어 담화론 전략</span><span>01</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     32번
+═══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="qhead">
+    <div class="qnum" style="background:var(--c2)">32</div>
+    <div class="qinfo">
+      <div class="qtag">BLANK INFERENCE · PART 02 Shell Noun + PART 05 Booster</div>
+      <div class="qtitle">자본주의와 축적의 역설 — 빈칸: 자본주의의 지속력</div>
+      <div class="qdesc">정답 ⑤ the ultimately satisfying object doesn't exist | 담화 핵심: Shell Noun + 귀납 결론</div>
+    </div>
+  </div>
+
+  <div class="pbox">
+    <div class="phd" style="background:var(--c2)"><span class="phd-l">32번 지문 — 담화 표지 마킹</span><span class="phd-r">정답 ⑤</span></div>
+    <div class="pbody">
+      <p class="pt">
+        The essence of capitalism is <span class="hb">accumulation</span>.
+        The capitalist subject is a subject who never has enough and <span class="hb">continually seeks more and more.</span>
+        But <span class="ha">this project of endless accumulation is built, ironically, on the idea of its end.</span>
+        Capitalist accumulation envisions obtaining <span class="ha">the object that would quench the subject's desire</span> and allow it to put an end to the persistent hunger to accumulate.
+        In this sense, <span class="hy">an image of the end of capitalism is implicit in its structure,</span>
+        and the key to capitalism's staying power lies in the fact that <span class="hg">________</span>.
+        Capitalism commands accumulation as an end that the subject can never reach,
+        and <span class="hg">this command holds in all aspects of the capitalist system.</span>
+        The producer must produce more … the consumer must consume more …
+        In each case, <span class="hg">the failure to accumulate enough is embedded in the system</span> and is the <span class="hg">source of the satisfaction that the system offers.</span>
+      </p>
+      <div class="leg">
+        <span class="ltag" style="background:var(--c1b);color:var(--c1);border-color:var(--c1d)">■ 주제 도입</span>
+        <span class="ltag" style="background:var(--c2b);color:var(--c2);border-color:var(--c2d)">■ 역설적 구조</span>
+        <span class="ltag" style="background:var(--yb);color:var(--gld);border-color:var(--yd)">■ Shell Noun 연결</span>
+        <span class="ltag" style="background:var(--gbg);color:var(--grn);border-color:var(--gbd)">■ 빈칸 = 결론 핵심</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh"><div class="sh-dot" style="background:var(--c2)"></div><div class="sh-t">담화론 분석 — 빈칸 위치 파악</div></div>
+  <div class="fml" style="background:var(--c2);">
+    빈칸 앞: <span>"the key to capitalism's staying power lies in the fact that ___"</span><br>
+    → <code style="font-size:11px;">the fact that + 절</code> = 동격절. 빈칸 = 자본주의 지속력의 핵심 원인<br>
+    빈칸 뒤: "accumulation as an end the subject can <span>never reach</span>" + "failure … embedded in system"<br>
+    → 도달 불가능한 끝 = 만족시켜주는 대상이 존재하지 않는다
+  </div>
+  <div class="co ca"><b>Shell Noun 분석 (PART 02):</b> "this project of endless accumulation" — <b>this + Shell Noun(project)</b>이 앞 문장 전체(끊임없이 더 원하는 주체)를 캡슐화. 필자는 이를 '역설적 구조'로 규정. 빈칸 이후 "failure … is the source of satisfaction"이 빈칸 내용을 재진술 → ⑤ 확정.</div>
+
+  <div class="sh"><div class="sh-dot" style="background:var(--grn)"></div><div class="sh-t">선지 정오 분석</div></div>
+  <table class="at">
+    <thead><tr style="background:var(--c2)"><th style="color:#fff">선지</th><th style="color:#fff">판정</th><th style="color:#fff">내용</th><th style="color:#fff">근거</th></tr></thead>
+    <tbody>
+      <tr class="no"><td class="ano">①</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">범위오류</span></td><td>the desired object is defined by its scarcity</td><td>희소성은 지문에 없는 개념. 지문의 핵심은 '도달 불가능성'이지 희소성이 아님.</td></tr>
+      <tr class="no"><td class="ano">②</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">없는내용</span></td><td>the pursuit of more undervalues existing resources</td><td>기존 자원 평가절하 → 지문 어디에도 등장하지 않음.</td></tr>
+      <tr class="no"><td class="ano">③</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">반대방향</span></td><td>accumulation doesn't signify success in a capitalist society</td><td>지문은 자본주의가 축적을 '명령'한다고 함. 이 선지는 지문 논리와 반대.</td></tr>
+      <tr class="no"><td class="ano">④</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">없는내용</span></td><td>resource distribution isn't equal enough to end desire</td><td>분배 불평등은 지문의 주제가 아님.</td></tr>
+      <tr class="ok"><td class="ano">⑤</td><td><span class="bdg bok">✓ 정답</span></td><td>the ultimately satisfying object doesn't exist</td><td>빈칸 뒤 "an end that the subject can never reach" + "failure to accumulate enough is embedded in the system"과 완벽 일치.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh"><div class="sh-dot" style="background:var(--c2)"></div><div class="sh-t">전문 해석</div></div>
+  <div class="trbl">
+    <span class="trbl-role" style="background:var(--c1b);color:var(--c1);border-color:var(--c1d)">도입 정의</span>
+    <div class="trbl-en">The essence of capitalism is accumulation. The capitalist subject is a subject who never has enough and continually seeks more and more.</div>
+    <div class="trbl-ko"><b>해석:</b> 자본주의의 본질은 축적이다. 자본주의적 주체는 결코 충분함을 느끼지 못하고 끊임없이 더 많은 것을 추구하는 주체다.</div>
+  </div>
+  <div class="trbl">
+    <span class="trbl-role" style="background:var(--c2b);color:var(--c2);border-color:var(--c2d)">역설적 구조</span>
+    <div class="trbl-en">But this project of endless accumulation is built, ironically, on the idea of its end. Capitalist accumulation envisions obtaining the object that would quench the subject's desire and allow it to put an end to the persistent hunger to accumulate.</div>
+    <div class="trbl-ko"><b>해석:</b> 그러나 이 끝없는 축적의 기획은, 역설적이게도, 그것의 종말이라는 관념 위에 구축되어 있다. 자본주의적 축적은 주체의 욕망을 해소하고 축적에 대한 지속적인 굶주림을 끝낼 대상을 얻는 것을 상상한다.</div>
+  </div>
+  <div class="trbl">
+    <span class="trbl-role" style="background:var(--gbg);color:var(--grn);border-color:var(--gbd)">결론 + 재진술</span>
+    <div class="trbl-en">Capitalism commands accumulation as an end that the subject can never reach … the failure to accumulate enough is embedded in the system and is the source of the satisfaction that the system offers.</div>
+    <div class="trbl-ko"><b>해석:</b> 자본주의는 주체가 결코 도달할 수 없는 목표로서 축적을 명령한다. 충분히 축적하지 못하는 실패가 시스템 안에 내재되어 있으며, 이것이 시스템이 제공하는 만족의 원천이다.</div>
+  </div>
+
+  <div class="sh"><div class="sh-dot" style="background:var(--ink3)"></div><div class="sh-t">주요 구문 해설</div></div>
+  <table class="gt">
+    <thead><tr><th>구문</th><th>원문</th><th>해설</th></tr></thead>
+    <tbody>
+      <tr><td>the fact that<br>동격절</td><td>lies in the fact <b>that</b> ___</td><td><code>명사(fact) + that절</code> = 동격절. that절이 fact의 내용을 설명. 관계사 that(선행사 수식)과 구별.</td></tr>
+      <tr><td>관계사절<br>주격</td><td>the object <b>that would quench</b> the subject's desire</td><td>that = 주격 관계사. 선행사 the object를 수식. would = 가정적 미래(조건 내포).</td></tr>
+      <tr><td>allow + O + to V<br>5형식</td><td>allow <b>it</b> to put an end to</td><td><code>allow + 목적어 + to부정사</code> = 5형식. it = the object. "put an end to ~" = ~을 끝내다.</td></tr>
+      <tr><td>be embedded in<br>수동태</td><td>the failure … <b>is embedded in</b> the system</td><td>embed = 내재시키다, 심다. <code>be embedded in</code> = ~안에 내재되다. 시스템 구조적 속성 강조.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pf"><span>PLA · 수능 영어 담화론 전략</span><span>02</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     33번
+═══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="qhead">
+    <div class="qnum" style="background:var(--c3)">33</div>
+    <div class="qinfo">
+      <div class="qtag">BLANK INFERENCE · PART 03 연결사 + PART 04 역접 구조</div>
+      <div class="qtitle">계몽주의와 인간-자연의 분리 — 빈칸: 분리의 결과</div>
+      <div class="qdesc">정답 ③ enabled the extensive exploitation of natural resources | however 역접 구조 핵심</div>
+    </div>
+  </div>
+
+  <div class="pbox">
+    <div class="phd" style="background:var(--c3)"><span class="phd-l">33번 지문 — 담화 표지 마킹</span><span class="phd-r">정답 ③</span></div>
+    <div class="pbody">
+      <p class="pt">
+        Prior to the Enlightenment, most Europeans lived directly from the land and had <span class="hb">a very close relationship with their immediate environment.</span>
+        <span class="hb">Their feelings of connectedness with nature prevented them from using their land recklessly.</span>
+        <span class="ht">This harmonious co-existence between humans and nature</span> explains, for example, why farming practices were sustainable for hundreds of years.
+        <span class="hy">However,</span> with the advent of the "Age of Reason," <span class="hr">a conceptual separation occurred between humans and nature,</span> and people began to <span class="hr">objectify their environment.</span>
+        Indeed, the scientific method and its success are based on the separation between observer (human) and observed (nature).
+        <span class="hr">This separation between humans and nature created a safe psychological distance between people and their environment,</span>
+        the latter changing from "in-group" to "out-group."
+        This, in turn, <span class="hg">________</span> to an extent that would never have been acceptable earlier.
+      </p>
+      <div class="leg">
+        <span class="ltag" style="background:var(--c1b);color:var(--c1);border-color:var(--c1d)">■ 계몽 이전: 조화</span>
+        <span class="ltag" style="background:var(--c3b);color:var(--c3);border-color:var(--c3d)">■ this Shell Noun</span>
+        <span class="ltag" style="background:var(--yb);color:var(--gld);border-color:var(--yd)">■ however → 분기점</span>
+        <span class="ltag" style="background:var(--rbg);color:var(--red);border-color:var(--rbd)">■ 계몽 이후: 분리·대상화</span>
+        <span class="ltag" style="background:var(--gbg);color:var(--grn);border-color:var(--gbd)">■ 빈칸 = 분리의 귀결</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh"><div class="sh-dot" style="background:var(--c3)"></div><div class="sh-t">담화론 분석 — PART 03·04</div></div>
+  <div class="fml" style="background:var(--c3);">
+    <span>However</span> (역접, PART 03) → 이후가 필자 주장<br>
+    "separation → objectify → psychological distance → out-group"<br>
+    → This, in turn, <span>___</span> to an extent never acceptable before<br>
+    = 분리·대상화가 초래한 결과 → <span>자연 착취의 대규모 가능</span>
+  </div>
+  <div class="co ct"><b>This (Shell Noun) 분석 (PART 02):</b> 빈칸 앞 "This, in turn" — <b>This</b>가 앞 문장 전체(인간-자연 분리 → 심리적 거리 → out-group화)를 캡슐화. "이것이 결국 ~을 가능하게 했다"는 결과절이 빈칸. 자연이 out-group이 됐다면 → 착취가 가능해짐 → ③.</div>
+
+  <div class="sh"><div class="sh-dot" style="background:var(--grn)"></div><div class="sh-t">선지 정오 분석</div></div>
+  <table class="at">
+    <thead><tr style="background:var(--c3)"><th style="color:#fff">선지</th><th style="color:#fff">판정</th><th style="color:#fff">내용</th><th style="color:#fff">근거</th></tr></thead>
+    <tbody>
+      <tr class="no"><td class="ano">①</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">반대방향</span></td><td>blurred the boundary between humans and nature</td><td>경계 흐림 → 지문은 분리(separation)가 심화되었다고 함. 정반대.</td></tr>
+      <tr class="no"><td class="ano">②</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">없는내용</span></td><td>shifted environmental responsibility to individuals</td><td>개인 책임 이전 → 지문에 없는 개념.</td></tr>
+      <tr class="ok"><td class="ano">③</td><td><span class="bdg bok">✓ 정답</span></td><td>enabled the extensive exploitation of natural resources</td><td>자연이 out-group이 됨 → 이전에는 허용되지 않을 수준의 착취가 가능해짐. "to an extent that would never have been acceptable earlier"와 완벽 일치.</td></tr>
+      <tr class="no"><td class="ano">④</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">반대방향</span></td><td>promoted technology-driven environmental protection</td><td>환경 보호 → 지문의 방향(착취·대상화)과 정반대.</td></tr>
+      <tr class="no"><td class="ano">⑤</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">반대방향</span></td><td>encouraged minimal interference with natural processes</td><td>최소 개입 → 계몽 이전의 태도. however 이전 내용.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh"><div class="sh-dot" style="background:var(--c3)"></div><div class="sh-t">전문 해석</div></div>
+  <div class="g2">
+    <div class="trbl" style="margin-bottom:0">
+      <span class="trbl-role" style="background:var(--c1b);color:var(--c1);border-color:var(--c1d)">계몽 이전</span>
+      <div class="trbl-en" style="font-size:11px;">Prior to the Enlightenment … Their feelings of connectedness with nature prevented them from using their land recklessly.</div>
+      <div class="trbl-ko" style="font-size:12px;"><b>해석:</b> 계몽주의 이전 유럽인들은 자연과 매우 밀접한 관계를 맺었고, 자연과의 유대감이 토지를 무분별하게 사용하는 것을 막았다.</div>
+    </div>
+    <div class="trbl" style="margin-bottom:0">
+      <span class="trbl-role" style="background:var(--yb);color:var(--gld);border-color:var(--yd)">However → 전환</span>
+      <div class="trbl-en" style="font-size:11px;">However, with the advent of the "Age of Reason," a conceptual separation occurred between humans and nature, and people began to objectify their environment.</div>
+      <div class="trbl-ko" style="font-size:12px;"><b>해석:</b> 그러나 '이성의 시대'의 도래와 함께 인간과 자연 사이에 개념적 분리가 생겼고, 사람들은 환경을 대상화하기 시작했다.</div>
+    </div>
+  </div>
+  <div class="trbl" style="margin-top:12px;">
+    <span class="trbl-role" style="background:var(--gbg);color:var(--grn);border-color:var(--gbd)">결론 (빈칸)</span>
+    <div class="trbl-en">This separation … created a safe psychological distance … the latter changing from "in-group" to "out-group." This, in turn, <u>enabled the extensive exploitation of natural resources</u> to an extent that would never have been acceptable earlier.</div>
+    <div class="trbl-ko"><b>해석:</b> 이 분리는 사람들과 환경 사이에 안전한 심리적 거리를 만들었고, 후자(자연)는 '내집단'에서 '외집단'으로 바뀌었다. 이것은 결국 이전에는 결코 받아들여질 수 없었을 수준으로까지 <b>자연 자원의 광범위한 착취를 가능하게 했다.</b></div>
+  </div>
+
+  <div class="sh"><div class="sh-dot" style="background:var(--ink3)"></div><div class="sh-t">주요 구문 해설</div></div>
+  <table class="gt">
+    <thead><tr><th>구문</th><th>원문</th><th>해설</th></tr></thead>
+    <tbody>
+      <tr><td>prevent A from -ing</td><td>prevented them <b>from using</b> their land recklessly</td><td><code>prevent + 목적어 + from + 동명사</code> = "~가 …하지 못하게 막다". from 이하는 막힌 행동.</td></tr>
+      <tr><td>with the advent of<br>전치사구</td><td><b>with the advent of</b> the "Age of Reason"</td><td>"~의 도래와 함께" = 시간 전치사구. advent = 도래, 출현.</td></tr>
+      <tr><td>the latter<br>대명사</td><td><b>the latter</b> changing from "in-group" to "out-group"</td><td>the former(앞것) / the latter(뒤것) 쌍. 여기서 "people and their environment" 중 후자인 environment를 가리킴. changing = 분사구문(부대상황).</td></tr>
+      <tr><td>가정법 과거완료<br>would have p.p.</td><td>would never have been acceptable earlier</td><td><code>would + have p.p.</code> = 가정법 과거완료의 귀결절 형태. "이전이었다면 결코 받아들여지지 않았을 것이다".</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pf"><span>PLA · 수능 영어 담화론 전략</span><span>03</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     34번
+═══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="qhead">
+    <div class="qnum" style="background:var(--c4)">34</div>
+    <div class="qinfo">
+      <div class="qtag">BLANK INFERENCE · PART 04 문제-해결 구조 + PART 05 Booster</div>
+      <div class="qtitle">도덕 구조와 이기적 패턴 — 빈칸: 개인 초월 도덕 기준 부재의 귀결</div>
+      <div class="qdesc">정답 ③ one would be irrational not to be selfish | 논리적 필연 구조</div>
+    </div>
+  </div>
+
+  <div class="pbox">
+    <div class="phd" style="background:var(--c4)"><span class="phd-l">34번 지문 — 담화 표지 마킹</span><span class="phd-r">정답 ③</span></div>
+    <div class="pbody">
+      <p class="pt">
+        <span class="hb">Our moral structure is at first self-centered.</span>
+        Our own needs and desires are the points of departure of our practical judgments,
+        and we weave the interests of others into our growing fabric only when we recognize their relevance to our private ambitions.
+        <span class="hr">Such a pattern is narrowly limited in space and time; it reaches no farther than our selfish aims; it endures no longer than a single life; it collapses when the individual is removed from its center.</span>
+        By its very nature, <span class="hr">a selfish pattern cannot inspire heroic effort;</span>
+        since it has significance only for one mortal, it would be nonsense for that mortal to sacrifice itself in order to preserve the pattern.
+        <span class="ht">The grandest moral endeavor can be called forth only by an ethical ideal which promises to survive the individual.</span>
+        It may exist in eternal spiritual truths or timeless philosophical ideals;
+        <span class="ht">to be most compelling, it should be firmly established in the society to which the individual belongs.</span>
+        <span class="hy">In the absence of</span> a moral pattern which goes beyond the individual self,
+        <span class="hg">________</span>.
+      </p>
+      <div class="leg">
+        <span class="ltag" style="background:var(--c1b);color:var(--c1);border-color:var(--c1d)">■ 이기적 구조 특성</span>
+        <span class="ltag" style="background:var(--rbg);color:var(--red);border-color:var(--rbd)">■ 이기적 패턴의 한계</span>
+        <span class="ltag" style="background:var(--c3b);color:var(--c3);border-color:var(--c3d)">■ 개인 초월 이상의 필요성</span>
+        <span class="ltag" style="background:var(--yb);color:var(--gld);border-color:var(--yd)">■ In the absence of → 조건절</span>
+        <span class="ltag" style="background:var(--gbg);color:var(--grn);border-color:var(--gbd)">■ 빈칸 = 귀결</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh"><div class="sh-dot" style="background:var(--c4)"></div><div class="sh-t">담화론 분석 — PART 04 문제-해결 + 조건-귀결 구조</div></div>
+  <div class="fml" style="background:var(--c4);">
+    지문 구조: 이기적 패턴의 한계(문제) → 개인 초월 도덕 이상의 필요(해결 제시)<br>
+    → <span>"In the absence of"</span> (조건: 초월적 도덕 기준이 없을 때)<br>
+    → 빈칸 = 그 조건 하의 <span>논리적 귀결</span><br>
+    이기적 패턴만 남는다 → 이기적 행동이 비합리적이지 않다 → <span>③</span>
+  </div>
+  <div class="co cv"><b>논리 흐름 (PART 04 문제-해결 구조):</b> "a selfish pattern cannot inspire heroic effort" → "the grandest moral endeavor needs an ethical ideal beyond the individual" → "In the absence of such a pattern" = 그 이상이 없을 때 → 자기중심 패턴만 남음 → 이기적이지 않은 것이 오히려 비합리적. ③이 이 논리의 필연적 귀결.</div>
+
+  <div class="sh"><div class="sh-dot" style="background:var(--grn)"></div><div class="sh-t">선지 정오 분석</div></div>
+  <table class="at">
+    <thead><tr style="background:var(--c4)"><th style="color:#fff">선지</th><th style="color:#fff">판정</th><th style="color:#fff">내용</th><th style="color:#fff">근거</th></tr></thead>
+    <tbody>
+      <tr class="no"><td class="ano">①</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">없는내용</span></td><td>self-sacrifice would remain the highest moral virtue</td><td>자기희생이 최고 덕목 → 지문은 이기적 패턴만 남을 때의 귀결을 묻는 것. 자기희생은 개인 초월 이상이 있을 때의 이야기.</td></tr>
+      <tr class="no"><td class="ano">②</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">없는내용</span></td><td>a new morality would soon emerge to guide us</td><td>새 도덕의 등장 → 지문에 근거 없음. 지문은 그 부재의 귀결을 서술.</td></tr>
+      <tr class="ok"><td class="ano">③</td><td><span class="bdg bok">✓ 정답</span></td><td>one would be irrational not to be selfish</td><td>"이기적이지 않는 것이 비합리적일 것이다" = 이기적 패턴만 남는 상황의 논리적 귀결. 지문 전체의 대조 구조(이기적 한계 vs 초월적 이상)에서 이상이 없으면 이기적 행동이 논리적으로 정당화됨.</td></tr>
+      <tr class="no"><td class="ano">④</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">반대방향</span></td><td>self-interest could prevent immoral behaviors</td><td>자기 이익이 비도덕적 행동 방지 → 지문은 이기적 패턴의 한계를 강조. 반대 방향.</td></tr>
+      <tr class="no"><td class="ano">⑤</td><td><span class="bdg bno">오답</span><br><span class="bdg btr">반대방향</span></td><td>the ethical ideal would be found within the self</td><td>이상이 자아 안에 있다 → 지문은 개인을 초월해야 한다고 주장. 정반대.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh"><div class="sh-dot" style="background:var(--c4)"></div><div class="sh-t">전문 해석</div></div>
+  <div class="trbl">
+    <span class="trbl-role" style="background:var(--c1b);color:var(--c1);border-color:var(--c1d)">이기적 구조 제시</span>
+    <div class="trbl-en">Our moral structure is at first self-centered. Our own needs and desires are the points of departure of our practical judgments, and we weave the interests of others into our growing fabric only when we recognize their relevance to our private ambitions.</div>
+    <div class="trbl-ko"><b>해석:</b> 우리의 도덕 구조는 처음에는 자기중심적이다. 우리 자신의 필요와 욕망이 실천적 판단의 출발점이며, 우리는 타인의 이익이 우리의 사적 야망과 관련이 있다고 인식할 때만 그것을 우리의 성장하는 구조 안으로 엮어 넣는다.</div>
+  </div>
+  <div class="trbl">
+    <span class="trbl-role" style="background:var(--rbg);color:var(--red);border-color:var(--rbd)">이기적 패턴의 한계</span>
+    <div class="trbl-en">Such a pattern is narrowly limited in space and time; it reaches no farther than our selfish aims; it endures no longer than a single life; it collapses when the individual is removed from its center. By its very nature, a selfish pattern cannot inspire heroic effort.</div>
+    <div class="trbl-ko"><b>해석:</b> 그러한 패턴은 공간과 시간에서 좁게 제한된다. 그것은 우리의 이기적 목표를 넘어서지 못하고, 한 생애보다 오래 지속되지 못하며, 개인이 중심에서 제거되면 붕괴한다. 본질적으로 이기적 패턴은 영웅적 노력을 고취할 수 없다.</div>
+  </div>
+  <div class="trbl">
+    <span class="trbl-role" style="background:var(--c3b);color:var(--c3);border-color:var(--c3d)">개인 초월 이상의 필요</span>
+    <div class="trbl-en">The grandest moral endeavor can be called forth only by an ethical ideal which promises to survive the individual. To be most compelling, it should be firmly established in the society to which the individual belongs.</div>
+    <div class="trbl-ko"><b>해석:</b> 가장 위대한 도덕적 노력은 개인을 넘어서 살아남을 것을 약속하는 윤리적 이상에 의해서만 불러일으켜질 수 있다. 가장 설득력 있으려면 그것은 개인이 속한 사회 안에 확고히 확립되어야 한다.</div>
+  </div>
+  <div class="trbl">
+    <span class="trbl-role" style="background:var(--gbg);color:var(--grn);border-color:var(--gbd)">결론 (빈칸)</span>
+    <div class="trbl-en">In the absence of a moral pattern which goes beyond the individual self, <u>one would be irrational not to be selfish</u>.</div>
+    <div class="trbl-ko"><b>해석:</b> 개인적 자아를 초월하는 도덕적 패턴이 없다면, <b>이기적이지 않는 것이 오히려 비합리적일 것이다.</b></div>
+  </div>
+
+  <div class="sh"><div class="sh-dot" style="background:var(--ink3)"></div><div class="sh-t">주요 구문 해설</div></div>
+  <table class="gt">
+    <thead><tr><th>구문</th><th>원문</th><th>해설</th></tr></thead>
+    <tbody>
+      <tr><td>weave A into B<br>관용표현</td><td>we weave the interests of others <b>into</b> our growing fabric</td><td>"A를 B 안으로 엮어 넣다" → 은유적 표현. growing fabric = 점점 확장되는 도덕적 구조(직물).</td></tr>
+      <tr><td>only when<br>부사절</td><td><b>only when</b> we recognize their relevance</td><td>only when = "오직 ~할 때만". 조건을 강하게 제한. 문두에 오면 도치 발생(여기서는 중간 위치).</td></tr>
+      <tr><td>can be called forth<br>수동태 조동사</td><td>can <b>be called forth</b> only by an ethical ideal</td><td>call forth = 불러일으키다. 수동태: be called forth. only by = 오직 ~에 의해서만 (강조).</td></tr>
+      <tr><td>in the absence of<br>전치사구</td><td><b>In the absence of</b> a moral pattern …</td><td>"~의 부재 속에서 / ~이 없을 때". 조건 전치사구. absence ↔ presence.</td></tr>
+      <tr><td>it would be … not to V<br>가정법 + 의미상 주어</td><td>one would be irrational <b>not to be selfish</b></td><td>would = 가정법. "one" = 일반인 (= a person). "not to be selfish" = to부정사의 부정. "이기적이지 않는 것이 비합리적일 것이다".</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pf"><span>PLA · 수능 영어 담화론 전략</span><span>04</span></div>
+</div>
+
+<!-- ══ SUMMARY PAGE ═════════════════════════════ -->
+<div class="page">
+  <div class="part-band" style="display:flex;align-items:stretch;border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-bottom:26px;">
+    <div style="background:var(--ink);font-family:'Playfair Display',serif;font-size:44px;font-weight:700;color:rgba(255,255,255,.5);width:70px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">✦</div>
+    <div style="padding:14px 20px;background:var(--paper2);flex:1;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:3px;color:var(--ink3);margin-bottom:4px;">MASTER SUMMARY</div>
+      <div style="font-size:14px;font-weight:700;color:var(--ink);">31–34번 통합 전략 총정리</div>
+      <div style="font-size:12px;color:var(--ink3);">PLA 담화론 5개 PART 적용 요약</div>
+    </div>
+  </div>
+
+  <table class="gt" style="margin-bottom:22px;">
+    <thead>
+      <tr>
+        <th style="width:38px">번호</th>
+        <th style="width:80px">정답</th>
+        <th>핵심 담화 표지</th>
+        <th>빈칸 위치 파악법</th>
+        <th>오답 주요 함정</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="color:var(--c1);font-size:14px;font-weight:700;">31</td>
+        <td><span class="bdg bok">② controlled</span></td>
+        <td>In reality, however (역접) + In this way (귀납 결론)</td>
+        <td>however 이후 = 엘리트 통제 서술 → In this way로 귀납 → 빈칸 = controlled</td>
+        <td>① popularized = however 이전 통념 단어 재활용</td>
+      </tr>
+      <tr>
+        <td style="color:var(--c2);font-size:14px;font-weight:700;">32</td>
+        <td><span class="bdg bok">⑤ doesn't exist</span></td>
+        <td>the fact that (동격절) + 빈칸 뒤 재진술</td>
+        <td>빈칸 뒤 "never reach" + "failure embedded" = 도달 불가 → 만족 대상 부재</td>
+        <td>① scarcity = 지문 없는 개념 삽입</td>
+      </tr>
+      <tr>
+        <td style="color:var(--c3);font-size:14px;font-weight:700;">33</td>
+        <td><span class="bdg bok">③ exploitation</span></td>
+        <td>However (역접) + This, in turn (Shell Noun 귀결)</td>
+        <td>However 이후 분리·대상화 → out-group → 착취 가능</td>
+        <td>④⑤ = however 이전(조화 시대) 내용</td>
+      </tr>
+      <tr>
+        <td style="color:var(--c4);font-size:14px;font-weight:700;">34</td>
+        <td><span class="bdg bok">③ irrational</span></td>
+        <td>In the absence of (조건) + 문제-해결 구조</td>
+        <td>초월적 도덕 부재 → 이기적 패턴만 남음 → 이기적이지 않음 = 비합리</td>
+        <td>⑤ = 지문 주장과 정반대 방향</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sh"><div class="sh-dot" style="background:var(--ink)"></div><div class="sh-t">빈칸 추론 통합 공략법 — PART 06 응용</div></div>
+  <div class="steps">
+    <div class="srow"><div class="sn">1</div><div class="sb"><b>연결사 스캔:</b> however / therefore / in this way / in turn → 위치를 표시하고 이후 내용을 핵심 주장으로 설정한다.</div></div>
+    <div class="srow"><div class="sn">2</div><div class="sb"><b>빈칸 앞뒤 확인:</b> 빈칸 앞 연결사(or Shell Noun)와 빈칸 뒤 재진술·예시를 함께 읽어 의미 방향을 좁힌다.</div></div>
+    <div class="srow"><div class="sn">3</div><div class="sb"><b>오답 제거:</b> ① however 이전 내용 단어 재활용 함정, ② 지문에 없는 개념 삽입, ③ 지문 방향과 반대되는 선지 제거.</div></div>
+    <div class="srow"><div class="sn">4</div><div class="sb"><b>대입 검증:</b> 남은 선지를 빈칸에 넣고 앞뒤 논리가 자연스러운지 확인. 특히 빈칸 뒤 문장이 정답 선지의 내용을 재진술하는지 체크.</div></div>
+  </div>
+
+  <div class="co cok" style="margin-top:18px;">
+    <b>수능 빈칸 추론의 본질:</b> 빈칸은 항상 글의 <b>가장 핵심적인 정보</b>가 들어가는 자리다. 지문의 단어를 그대로 반복하는 선지, 예시 내용을 일반화한 선지, 지문 방향과 반대되는 선지를 먼저 지우고, 담화 표지(연결사 + Shell Noun)가 가리키는 방향과 일치하는 선지를 고르면 된다.
+  </div>
+
+  <div class="pf"><span>PLA · 수능 영어 담화론 전략</span><span>05</span></div>
+</div>
+
+</div><!-- /book -->
+</body>
+</html>
